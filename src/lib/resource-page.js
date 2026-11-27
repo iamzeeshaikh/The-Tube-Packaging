@@ -80,6 +80,22 @@ ${list.map((l) => `<li><strong>${esc(l.what)}</strong> ${esc(l.detail)}</li>`).j
 </ul>`;
 }
 
+// A real sequence, numbered. Items are HTML strings, like paragraphs.
+export function steps(list) {
+  return `
+<ol class="ttp-res__steps">
+${list.map((s) => `<li>${esc(s)}</li>`).join('\n')}
+</ol>`;
+}
+
+// A plain bullet list. Items are HTML strings, like paragraphs.
+export function bullets(list) {
+  return `
+<ul class="ttp-res__bullets">
+${list.map((s) => `<li>${esc(s)}</li>`).join('\n')}
+</ul>`;
+}
+
 export function related(list) {
   return `
 <ul class="ttp-res__related">
@@ -148,7 +164,10 @@ export function articleSchema(copy) {
 }
 
 // ---------------------------------------------------------------------- page
-export function renderResource(copy) {
+// proseClass, when given, wraps the intro, the sections and the FAQs -- the
+// article's own copy -- in one element, leaving the related-products grid and
+// the sources outside it. The articles use it; the resource pages do not.
+export function renderResource(copy, { proseClass } = {}) {
   const parts = [
     `<section class="ttp-cat ttp-cat--intro ttp-res__sec"><div class="ttp-cat__wrap">`
     + answer(copy.answer) + paras(copy.intro) + `</div></section>`,
@@ -162,6 +181,7 @@ export function renderResource(copy) {
 <div class="ttp-cat__faqBody">${paras(f.a)}</div>
 </details>`).join('\n')));
   }
+  if (proseClass) parts.splice(0, parts.length, `<div class="${proseClass}">\n${parts.join('\n')}\n</div>`);
   parts.push(section('related', 'Related', 'Which products does this apply to?',
     related(copy.RELATED)));
   parts.push(section('sources', 'Sources', 'Where these technical claims come from',
@@ -190,6 +210,13 @@ export const resourcePageCss = `
 .ttp-res__limits{margin:18px 0;padding:0;list-style:none;display:grid;gap:12px}
 .ttp-res__limits li{padding-left:26px;position:relative;line-height:1.6}
 .ttp-res__limits li:before{content:"!";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#ffe8cc;color:#8a4b00;font-size:12px;font-weight:700;display:grid;place-items:center}
+.ttp-res__steps,.ttp-res__bullets{margin:4px 0 18px;padding-left:24px}
+.ttp-res__steps{list-style:decimal}
+.ttp-res__bullets{list-style:disc}
+.ttp-res__steps li,.ttp-res__bullets li{margin:0 0 9px;padding-left:4px;font-size:16px;line-height:1.68;color:var(--tpm-ink-soft)}
+.ttp-res__steps li::marker{font-weight:700;color:var(--tpm-blue-strong)}
+.ttp-res__bullets li::marker{color:var(--tpm-blue-strong)}
+.entry-content > .ttp-post__body.ttp-post__body.ttp-post__body.ttp-post__body.ttp-post__body.ttp-post__body{width:auto !important;max-width:100% !important;min-width:0}
 .ttp-res__related{margin:18px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
 .ttp-res__related li{border:1px solid #e3e9f4;border-radius:12px;padding:14px 16px;background:#fff}
 .ttp-res__related a{font-weight:600;display:block}

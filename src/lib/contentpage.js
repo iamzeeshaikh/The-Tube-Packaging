@@ -19,7 +19,9 @@ export function contentPage({ route, title, description, crumb, postId }) {
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`);
 
-  // /about-us/ ships no meta description; add one, next to the canonical.
+  // /about-us/ has carried its own meta description since 2026-11; drop it so
+  // the page ends up with exactly one, its own, next to the canonical.
+  head = head.replace(/\s*<meta name="description"[^>]*>/g, '');
   head = head.replace(/(<link rel="canonical" href="[^"]*" \/>)/,
     `$1\n\t<meta name="description" content="${description}" />`);
   // and drop its own reading-time card values, which describe that page

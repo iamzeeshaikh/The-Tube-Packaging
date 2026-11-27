@@ -9,7 +9,7 @@ import PageBody from '../components/PageBody.astro';
 import { contentPage } from '../lib/contentpage.js';
 import { faqSchema } from '../lib/faq-schema.js';
 import { renderResource, resourcePageCss } from '../lib/resource-page.js';
-import { blogSchema } from '../lib/blog-page.js';
+import { blogSchema, blogHead, PROSE_CLASS } from '../lib/blog-page.js';
 import { ARTICLES } from '../lib/copy/blog/index.js';
 
 export function getStaticPaths() {
@@ -34,7 +34,8 @@ const page = {
     { name: copy.h1, url: 'https://thetubepackaging.com' + copy.route },
   ],
 };
-const body = renderResource(copy);
+page.head = blogHead(page.head, copy);
+const body = renderResource(copy, { proseClass: PROSE_CLASS });
 ---
 <Shell page={page} headExtra={faqSchema(copy.route, body) + blogSchema(copy) + `<style>${resourcePageCss}</style>`}>
   <PageBody postId={postId} title={copy.h1} crumb={copy.h1} route={copy.route} parent={{ name: 'Guides & Articles', route: '/category/information/' }}>

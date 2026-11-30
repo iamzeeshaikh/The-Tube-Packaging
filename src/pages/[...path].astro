@@ -22,7 +22,6 @@ import Header from '../components/Header.astro';
 import Offcanvas from '../components/Offcanvas.astro';
 import Footer from '../components/Footer.astro';
 import JoinChat from '../components/JoinChat.astro';
-import LiveChat from '../components/LiveChat.astro';
 
 export function getStaticPaths() {
   return Object.values(pages).map((page) => ({
@@ -92,7 +91,6 @@ content = injectPageFaqs(page.route, content);
 <Fragment set:html={stripDeadScripts(stripEagerRecaptcha(rewrite(page.bodyTail)), content)} />
 {page.popup && <Fragment set:html={rewrite(page.popup)} />}
 <JoinChat page={page} />
-<LiveChat />
 <script src="/assets/ttp.js" data-elementor-frontend={page.elementorFrontend ? "1" : "0"} defer></script>
 <script src="/assets/cart.js" defer></script>
 {onProduct && <script is:inline src="/assets/configurator.js" defer></script>}

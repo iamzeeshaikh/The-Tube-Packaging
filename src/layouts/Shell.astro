@@ -16,6 +16,7 @@ import Header from '../components/Header.astro';
 import Offcanvas from '../components/Offcanvas.astro';
 import Footer from '../components/Footer.astro';
 import JoinChat from '../components/JoinChat.astro';
+import LiveChat from '../components/LiveChat.astro';
 
 const { page, headExtra = '' } = Astro.props;
 ---
@@ -45,6 +46,7 @@ const { page, headExtra = '' } = Astro.props;
 <Fragment set:html={stripDeadScripts(stripEagerRecaptcha(rewrite(page.bodyTail)), page.content)} />
 {page.popup && <Fragment set:html={rewrite(page.popup)} />}
 <JoinChat page={page} />
+<LiveChat />
 <script src="/assets/ttp.js" data-elementor-frontend={page.elementorFrontend ? "1" : "0"} defer></script>
 <script src="/assets/cart.js" defer></script>
 </body>

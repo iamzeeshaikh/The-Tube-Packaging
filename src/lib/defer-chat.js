@@ -1,12 +1,13 @@
 /**
- * Defer the Zendesk chat widget to first interaction or idle.
+ * Swap the captured Zendesk chat for the WizPack chat, deferred to first
+ * interaction or idle.
  *
  * The captured markup bootstraps it from an inline script at the very top of
- * <head>, so on every page Zendesk's bundle competes with the stylesheet and
+ * <head>, so on every page the chat bundle competes with the stylesheet and
  * the LCP image for bandwidth before anything has painted. It is a support
  * widget: nobody needs it in the first second, and most visitors never open it.
  *
- * The replacement keeps the same snippet and the same account key, and runs it
+ * The replacement loads the WizPack widget for this site, and runs it
  * on the first scroll, pointerdown, keydown or touch — or five seconds after
  * the load event, whichever comes first. The widget still appears on
  * its own for anyone who waits, and appears immediately for anyone who reaches
@@ -17,19 +18,17 @@
  */
 const ZENDESK = /<!--Start of Zendesk Chat Script-->[\s\S]*?<!--End of Zendesk Chat Script-->/;
 
-const DEFERRED = `<!-- Zendesk Chat, deferred to first interaction or idle -->
+const DEFERRED = `<!-- Live chat, deferred to first interaction or idle -->
 <script type="text/javascript">
 (function () {
   var started = false;
   function boot() {
     if (started) return;
     started = true;
-    window.$zopim||(function(d,s){var z=$zopim=function(c){
-    z._.push(c)},$=z.s=
-    d.createElement(s),e=d.getElementsByTagName(s)[0];z.set=function(o){z.set.
-    _.push(o)};z._=[];z.set._=[];$.async=!0;$.setAttribute('charset','utf-8');
-    $.src='https://v2.zopim.com/?4h3lbyJihoT1mCOqDA0VoQOaVQE9qTOP';z.t=+new Date;$.
-    type='text/javascript';e.parentNode.insertBefore($,e)})(document,'script');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://app.wizpack.work/widget.js?siteId=thetubepackaging-com';
+    (document.body || document.documentElement).appendChild(s);
   }
   var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
   events.forEach(function (e) {
@@ -44,7 +43,7 @@ const DEFERRED = `<!-- Zendesk Chat, deferred to first interaction or idle -->
   else window.addEventListener('load', delay, { once: true });
 }());
 </script>
-<!-- End Zendesk Chat -->`;
+<!-- End live chat -->`;
 
 export function deferChat(head) {
   if (!head) return head;

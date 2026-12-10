@@ -8,9 +8,13 @@
  * everywhere it was.
  *
  * Deliberately untouched: schema.org `telephone`, the Merchant feed, the
- * Joinchat (WhatsApp) settings, meta descriptions, the hero call button, and
- * every page listed in FROZEN (policy pages are set up for Merchant Center,
- * checkout is out of scope).
+ * Joinchat (WhatsApp) settings, meta descriptions and the hero call button.
+ *
+ * Pages in FROZEN (policy pages are set up for Merchant Center; checkout) get
+ * only the rules marked `frozenOk`. Owner-approved exception, 2026-12-10: the
+ * header contact bar on every one of them, and on the four policy pages the
+ * number is added beside the old one where the policy text itself writes it.
+ * Nothing else on those pages changes, and checkout content stays as it is.
  *
  * Done on the finished HTML because region() in chrome.js patches the header
  * and off-canvas by tag index; inserting markup in chrome.json would shift
@@ -27,6 +31,7 @@ const NEW_TEXT = '(463) 307-6668';
 const NOWRAP = ' style="white-space:nowrap"';
 const OLD_LINK = '<a href="tel:+15033580443">(503) 358-0443</a>';
 
+const POLICY = ['privacy-policy/', 'refund_returns/', 'shipping-policy/', 'terms-conditions/'];
 const FROZEN = new Set([
   'privacy-policy/',
   'refund_returns/',
@@ -44,6 +49,15 @@ const RULES = [
     re: /(<span class="contact-text">\s*<a class="contact-link" href="tel:\+15033580443">\(503\) 358-0443<\/a>)/g,
     to: `$1 <span class="ttp-phone2">or <a class="contact-link" href="${NEW_TEL}">${NEW_TEXT}</a></span>`,
     count: 2,
+    frozenOk: true,
+  },
+  {
+    name: 'policy text: Phone line',
+    pages: POLICY,
+    re: /(Phone:(?:<\/strong>)? ?<a (class="contact-link" )?href="tel:\+15033580443">\(503\) 358-0443<\/a>)/g,
+    to: (m, link, cls) => `${link} or <a ${cls || ''}href="${NEW_TEL}"${NOWRAP}>${NEW_TEXT}</a>`,
+    count: 1,
+    frozenOk: true,
   },
   {
     name: 'home: quote panel call item',
@@ -83,11 +97,12 @@ const RULES = [
     count: 1,
   },
   {
-    name: 'contact + about: Get In touch icon list',
-    pages: ['contact-us/', 'about-us/'],
+    name: 'contact + about + policy: Get In touch icon list',
+    pages: ['contact-us/', 'about-us/', 'privacy-policy/', 'refund_returns/', 'terms-conditions/'],
     re: /(<li class="elementor-icon-list-item">\s*<a href="tel:\+15033580443">\s*<span class="elementor-icon-list-text">\(503\) 358-0443<\/span>\s*<\/a>\s*<\/li>)/g,
     to: (m) => m + '\n\t\t\t\t\t\t\t\t' + m.replace('tel:+15033580443', NEW_TEL).replace('(503) 358-0443', NEW_TEXT),
     count: 1,
+    frozenOk: true,
   },
   {
     name: 'contact: business information',
@@ -131,12 +146,14 @@ export function secondPhone() {
         let pages = 0;
         for (const file of walk(dist)) {
           const route = relative(dist, file).split(sep).join('/').replace(/index\.html$/, '');
-          if (FROZEN.has(route) || route.startsWith('wp-')) continue;
+          if (route.startsWith('wp-')) continue;
+          const frozen = FROZEN.has(route);
           let html = readFileSync(file, 'utf8');
           // only the site's own page template carries the contact bar
           if (!html.includes('<span class="contact-text">')) continue;
           for (const rule of RULES) {
             if (rule.pages !== 'all' && !rule.pages.includes(route)) continue;
+            if (frozen && !rule.frozenOk) continue;
             let n = 0;
             html = html.replace(rule.re, (...a) => {
               n++;

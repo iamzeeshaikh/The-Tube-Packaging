@@ -14,7 +14,7 @@ export default defineConfig({
   // hand; see src/lib/sitemap-integration.mjs
   // perfFixes rewrites the finished HTML (load order, one stylesheet bundle);
   // see src/lib/perf-integration.mjs
-  // secondPhone adds (463) 307-6668 beside the old number in the visible
+  // secondPhone adds (980) 460-5994 beside the old number in the visible
   // contact spots; see src/lib/second-phone-integration.mjs
   integrations: [
     flatSitemap({ fallbackDate: '2026-08-29T00:00:00+00:00' }),

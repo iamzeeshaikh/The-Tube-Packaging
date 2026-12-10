@@ -1,7 +1,7 @@
 /*
  * Second phone number, shown beside the existing one (owner, 2026-12-09).
  *
- * (463) 307-6668 rings in the company CRM. It is ADDED next to (503) 358-0443
+ * (980) 460-5994 rings in the company CRM. It is ADDED next to (503) 358-0443
  * in the visible contact spots only: the header contact bar, the mobile
  * off-canvas menu, the home page call-us blocks, the category "Or reach us
  * directly" line, and the contact and about pages. The old number stays
@@ -25,8 +25,8 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const NEW_TEL = 'tel:+14633076668';
-const NEW_TEXT = '(463) 307-6668';
+const NEW_TEL = 'tel:+19804605994';
+const NEW_TEXT = '(980) 460-5994';
 // inline mentions keep the new number on one line on phones
 const NOWRAP = ' style="white-space:nowrap"';
 const OLD_LINK = '<a href="tel:+15033580443">(503) 358-0443</a>';

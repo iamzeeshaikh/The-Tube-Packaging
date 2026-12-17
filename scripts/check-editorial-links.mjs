@@ -40,7 +40,7 @@ for (const f of files.sort()) {
       // tel: and mailto: are the same contact details the header and footer
       // already publish; they are not page links and have nothing to resolve
       if (/^(tel:|mailto:)/i.test(href)) {
-        if (!/^(tel:\(503\)%20358-0443|mailto:info@thetubepackaging\.com)$/i.test(href)) {
+        if (!/^(tel:\+19804605994|mailto:info@thetubepackaging\.com)$/i.test(href)) {
           fail(`${route} unexpected contact link ${href}`);
         }
         continue;

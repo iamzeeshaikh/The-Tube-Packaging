@@ -10,7 +10,7 @@ import catalogue from '../src/data/catalogue.json' with { type: 'json' };
 
 const STORE_NAME = 'The Tube Packaging';
 const STORE_ADDRESS = '409 N 7th Ave Unit #529 Phoenix, AZ 85013';
-const STORE_PHONE = '(503) 358-0443';
+const STORE_PHONE = '(980) 460-5994';
 
 const REQUIRED = [
   'billing_first_name', 'billing_last_name', 'billing_address_1', 'billing_city',

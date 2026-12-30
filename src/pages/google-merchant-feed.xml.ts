@@ -14,6 +14,9 @@ const merchant = merchantRaw as Record<string, {
   image_link: string; additional_image_links: string[];
   price: string; condition: string; availability: string;
   brand: string; product_type: string; shipping_countries: string[];
+  // Optional. Only set where Google had left the category empty or had
+  // guessed a wrong one (see scripts/dec-2026-merchant-feed-pass.py).
+  google_product_category?: string;
 }>;
 
 function esc(s: string) {
@@ -34,6 +37,9 @@ export const GET: APIRoute = () => {
       <g:price>0.00 USD</g:price>
     </g:shipping>`)
         .join('\n');
+      const category = m.google_product_category
+        ? `\n    <g:google_product_category>${esc(m.google_product_category)}</g:google_product_category>`
+        : '';
       return `  <item>
     <g:id>${esc(m.id)}</g:id>
     <title>${esc(m.title)}</title>
@@ -46,7 +52,7 @@ ${addl}
     <g:condition>${esc(m.condition)}</g:condition>
     <g:brand>${esc(m.brand)}</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
-    <g:product_type>${esc(m.product_type)}</g:product_type>
+    <g:product_type>${esc(m.product_type)}</g:product_type>${category}
 ${shipping}
   </item>`;
     })

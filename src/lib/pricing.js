@@ -70,7 +70,19 @@ const OFFER_EXTRA =
   `,"shippingDetails":${JSON.stringify(SHIPPING_DETAILS)},"hasMerchantReturnPolicy":${JSON.stringify(RETURN_POLICY)}`;
 const VALID_UNTIL_FIELD_RE = /("priceValidUntil"\s*:\s*"[^"]*")(?!,"shippingDetails")/g;
 
+// Offer validFrom (2026-12-30).
+//
+// Search Console showed "Missing field validFrom" as a warning on every
+// Merchant listing: Google recommends a start date beside `priceValidUntil`.
+// The $0.30 starting price has been in the Merchant feed unchanged since the
+// feed was first committed on 17 August 2026, so that date is stated as the
+// start. It is a fixed date, not a build date, and `price` is not touched.
+export const PRICE_VALID_FROM = '2026-08-17T00:00:00+00:00';
+const VALID_FROM_SLOT_RE = /(?<!"validFrom":"[^"]{1,40}",)("priceValidUntil"\s*:)/g;
+
 export function addOfferPolicies(html) {
   if (!html) return html;
-  return html.replace(VALID_UNTIL_FIELD_RE, `$1${OFFER_EXTRA}`);
+  return html
+    .replace(VALID_UNTIL_FIELD_RE, `$1${OFFER_EXTRA}`)
+    .replace(VALID_FROM_SLOT_RE, `"validFrom":"${PRICE_VALID_FROM}",$1`);
 }
